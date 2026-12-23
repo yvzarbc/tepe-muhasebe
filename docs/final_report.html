@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MTM4681 Final Project Report — Tepe Muhasebe (Team 28)</title>
+  <style>
+    :root {
+      --primary: #1B365D;
+      --accent:  #D97706;
+      --surface: #F4F7FB;
+      --border:  #D8E2EF;
+      --text:    #1F2937;
+      --muted:   #4B5563;
+      --bg:      #FFFFFF;
+    }
+
+    @page {
+      size: A4;
+      margin: 20mm 18mm 22mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "MTM4681 Mobile Programming — Team 28 Final Report";
+        font-family: 'Inter', -apple-system, sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Inter', -apple-system, sans-serif;
+        font-size: 9pt;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+    }
+    @page :first {
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11pt;
+      line-height: 1.58;
+      color: var(--text);
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 860px; margin: 0 auto; padding: 32px 40px; }
+    }
+
+    main.document-flow { width: 100%; }
+
+    .report-header {
+      border-top: 5px solid var(--primary);
+      padding-top: 16px;
+      margin-bottom: 22px;
+    }
+    .course-tag {
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 24pt;
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 0 0 8px 0;
+      color: var(--primary);
+    }
+    .subtitle {
+      font-size: 12pt;
+      color: var(--muted);
+      margin: 0 0 16px 0;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+    }
+    .meta-table td {
+      padding: 7px 10px;
+      font-size: 10pt;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-table td.label {
+      width: 28%;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface);
+    }
+
+    h2 {
+      font-size: 16pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 24px 0 10px 0;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 16px 0 6px 0;
+      color: var(--primary);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 11px 0; }
+    ul, ol { margin: 0 0 11px 0; padding-inline-start: 22px; }
+    li { margin-bottom: 5px; }
+    a { color: var(--primary); text-decoration: underline; overflow-wrap: anywhere; }
+    code {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 9.5pt;
+      background: var(--surface);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 10.5pt;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      break-inside: auto;
+    }
+    table.data-table th, table.data-table td {
+      text-align: start;
+      padding: 8px 10px;
+      font-size: 10pt;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    table.data-table th {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    table.data-table td {
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table tbody tr:nth-child(even) {
+      background: var(--surface);
+    }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+
+    figure {
+      margin: 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    figcaption {
+      font-size: 9pt;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+<main class="document-flow">
+
+  <header class="report-header">
+    <div class="course-tag">Yildiz Technical University &bull; MTM4681 Mobile Programming</div>
+    <h1>Tepe Muhasebe: Offline-First Mobile Accounting &amp; Project App</h1>
+    <p class="subtitle">Final Project Report &mdash; Flutter Android Implementation (MVVM, Provider, SQLite &amp; Supabase)</p>
+
+    <table class="meta-table">
+      <tbody>
+        <tr>
+          <td class="label">Team &amp; Members</td>
+          <td>Team 28 &mdash; Ebubekir Yavuz Arabac&#305; (21051061)</td>
+        </tr>
+        <tr>
+          <td class="label">Submission Date</td>
+          <td>December 23, 2026</td>
+        </tr>
+        <tr>
+          <td class="label">GitHub Repository</td>
+          <td><a href="https://github.com/yvzarbc/Window-Measurement-Tracker">https://github.com/yvzarbc/Window-Measurement-Tracker</a></td>
+        </tr>
+        <tr>
+          <td class="label">Demo Video (5 Min)</td>
+          <td>Included in submission archive: <code>demo/Team28_TepeMuhasebe_Demo.mp4</code> (6.5 MB, under 20 MB limit)</td>
+        </tr>
+        <tr>
+          <td class="label">Submission Archive</td>
+          <td><code>Team28_MTM4681_final.zip</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </header>
+
+  <section>
+    <h2>1. Executive Summary &amp; Scope Evolution</h2>
+    <p>
+      <strong>Tepe Pancur (Tepe Muhasebe)</strong> is a native Flutter Android port of our production web PWA (<a href="https://tepe-pancur.vercel.app">https://tepe-pancur.vercel.app</a>) built for <strong>Tepe Pancur</strong>, an aluminum, glass, and motorized shutter contracting business. The app unifies customer and supplier current accounts (<em>cariler</em>), bank and credit card balances, project measurements, tax and check obligations, and price quotes in a single offline-first mobile workflow.
+    </p>
+
+    <div class="callout">
+      <div class="callout-title">Scope Evolution: From PanePlan (Milestone 1) to Tepe Muhasebe (Final)</div>
+      <p style="margin:0;">
+        In Milestone 1, Team 28 proposed <strong>PanePlan &mdash; Glass Measure</strong>, a utility for recording aluminum, glass, and shutter dimensions and estimating unit costs. During field validation with Tepe Pancur, isolated measurements proved insufficient because every measurement immediately links to a client quote, deposit payment, supplier check, and monthly tax obligation (KDV/SGK). For the final delivery, we retained PanePlan&rsquo;s core width-by-height (<code>cm</code> to <code>m&sup2;</code>) area and pricing engine inside the <strong>Projects</strong> and <strong>Quotes</strong> modules while expanding the product into a complete mobile accounting system backed by local SQLite and cloud Supabase storage.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Core Application Modules</h2>
+    <p>
+      Faithfully mirroring <code>tepe-pancur.vercel.app</code>, the Flutter Android app uses the exact <code>#0F172A</code> Slate Dark / <code>#2563EB</code> Primary Blue palette with Dark/Light mode toggle, a 5-tab mobile <code>NavigationBar</code> (<em>Ana Sayfa, Cariler, Teklifler, Giderler, Projeler</em>), and a full 11-module Drawer Sidebar adding <em>Ana Kasa &amp; Bankalar, &Ccedil;ekler, Vergiler, Ara&ccedil; Giderleri, &Ouml;zet Rapor,</em> and <em>Yedekleme &amp; Ayarlar</em>.
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Module</th>
+          <th style="width: 48%;">Implemented Capabilities</th>
+          <th style="width: 30%;">Business Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Overview</strong></td>
+          <td>Real-time KPI cards (Bank Liquidity, Receivables, Payables, Pending Taxes), pull-to-refresh cloud sync, and upcoming due-date alerts.</td>
+          <td>Instant cash-flow visibility for daily workshop decisions.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Accounts (Cariler)</strong></td>
+          <td>CRUD for Customers, Suppliers, Banks, and Credit Cards with type filter chips, positive/negative balance badges, and sync status icons.</td>
+          <td>Eliminates scattered ledger notebooks and tracks client debt.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Projects &amp; Measures</strong></td>
+          <td>PanePlan dimension entry (<code>W &times; H cm &rarr; m&sup2;</code>), budget vs. paid progress bars, and status transitions (Planned, InProgress, Completed).</td>
+          <td>Connects physical field measurements directly to collections.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Expenses &amp; Taxes</strong></td>
+          <td>Tracks KDV (VAT), SGK premiums, supplier checks, and material bills with due dates, payment methods, and one-tap paid checkboxes.</td>
+          <td>Prevents missed tax declarations and check maturity dates.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Price Quotes</strong></td>
+          <td>Calculates <code>m&sup2; &times; unit price + 20% KDV</code> totals and provides one-tap <em>Approve &amp; Create Project</em> conversion.</td>
+          <td>Removes manual re-entry between quoting and installation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. Software Architecture (MVVM + Offline-First Sync)</h2>
+    <p>
+      To satisfy production maintainability and the MTM4681 Flutter architecture rubric, the codebase strictly separates presentation, state management, and persistence into four layers under <code>lib/</code>.
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 700 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MVVM and Offline-First Sync Architecture">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1B365D"/>
+          </marker>
+        </defs>
+        <!-- Layer 1: Views -->
+        <rect x="12" y="45" width="140" height="120" rx="8" fill="#F4F7FB" stroke="#1B365D" stroke-width="2"/>
+        <text x="82" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Views (UI)</text>
+        <text x="82" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">HomeShell</text>
+        <text x="82" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">5 Feature Tabs</text>
+        <text x="82" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">Bottom Sheets</text>
+        <text x="82" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">ErrorRetryView</text>
+
+        <!-- Layer 2: ViewModel -->
+        <rect x="192" y="45" width="150" height="120" rx="8" fill="#EEF2FF" stroke="#1B365D" stroke-width="2"/>
+        <text x="267" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1B365D">ViewModel</text>
+        <text x="267" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">AccountingViewModel</text>
+        <text x="267" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">Provider / ChangeNotifier</text>
+        <text x="267" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">KPI Aggregations</text>
+        <text x="267" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">Input Validation</text>
+
+        <!-- Layer 3: Repository -->
+        <rect x="382" y="45" width="140" height="120" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+        <text x="452" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#92400E">Repository</text>
+        <text x="452" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">AccountingRepository</text>
+        <text x="452" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">Offline-First Queue</text>
+        <text x="452" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">Connectivity Check</text>
+        <text x="452" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">Two-Way Sync</text>
+
+        <!-- Layer 4a: Local SQLite -->
+        <rect x="556" y="18" width="132" height="78" rx="8" fill="#ECFDF5" stroke="#15803D" stroke-width="2"/>
+        <text x="622" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#166534">Local SQLite</text>
+        <text x="622" y="62" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#374151">sqflite (4 tables)</text>
+        <text x="622" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#374151">is_synced flag</text>
+
+        <!-- Layer 4b: Cloud Supabase -->
+        <rect x="556" y="114" width="132" height="78" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="622" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1E40AF">Supabase Cloud</text>
+        <text x="622" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#374151">PostgreSQL + RLS</text>
+        <text x="622" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#374151">supabase_flutter</text>
+
+        <!-- Arrows -->
+        <line x1="152" y1="105" x2="190" y2="105" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="342" y1="105" x2="380" y2="105" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <path d="M 522 85 L 540 85 L 540 57 L 554 57" fill="none" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <path d="M 522 125 L 540 125 L 540 153 L 554 153" fill="none" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arrow)"/>
+      </svg>
+      <figcaption>Figure 1: Tepe Muhasebe MVVM architecture with offline-first SQLite persistence and Supabase cloud synchronization.</figcaption>
+    </figure>
+
+    <ul>
+      <li><strong>State Management &amp; Async Flow:</strong> <code>AccountingViewModel</code> extends <code>ChangeNotifier</code> and is injected at the root via <code>MultiProvider</code>. Startup data loads concurrently via <code>Future.wait</code> across all four tables while exposing reactive <code>isLoading</code>, <code>isSyncing</code>, and <code>errorMessage</code> states.</li>
+      <li><strong>Typed Error Handling:</strong> Domain failures raise typed exceptions (<code>LocalDatabaseException</code>, <code>CloudSyncException</code>, <code>ValidationException</code>) surfaced gracefully via <code>ErrorRetryView</code> or non-blocking <code>SnackBar</code> feedback.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Local &amp; Cloud Data Synchronization</h2>
+    <p>
+      Field technicians frequently measure windows and shutters in basements or active construction sites with weak cellular coverage. Therefore, <code>AccountingRepository</code> implements an <strong>offline-first write strategy</strong>:
+    </p>
+    <ol>
+      <li><strong>Local Commit First:</strong> Every create, update, or status toggle writes immediately to local SQLite (<code>tepe_muhasebe_v1.db</code>) with a client-generated UUID and <code>is_synced = 0</code>.</li>
+      <li><strong>Opportunistic Cloud Upsert:</strong> If <code>connectivity_plus</code> reports an active network connection and Supabase credentials are supplied via <code>--dart-define</code>, the record is upserted to PostgreSQL (<code>supabase/schema.sql</code>) with an 8-second timeout and marked <code>is_synced = 1</code>.</li>
+      <li><strong>Two-Way Manual Sync:</strong> Pulling to refresh on the Overview screen or tapping the AppBar sync button pushes all queued local records and pulls remote updates from Supabase.</li>
+    </ol>
+
+    <h3>Technology Stack &amp; Dependencies</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Package</th>
+          <th style="width: 18%;">Version</th>
+          <th style="width: 54%;">Role in Application</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>provider</code></td>
+          <td><code>^6.1.2</code></td>
+          <td>Reactive MVVM state management and dependency injection.</td>
+        </tr>
+        <tr>
+          <td><code>sqflite</code> &amp; <code>path</code></td>
+          <td><code>^2.3.3+1</code></td>
+          <td>Relational SQLite database with initial workshop seed data.</td>
+        </tr>
+        <tr>
+          <td><code>supabase_flutter</code></td>
+          <td><code>^2.6.0</code></td>
+          <td>Cloud PostgreSQL synchronization with Row Level Security schema.</td>
+        </tr>
+        <tr>
+          <td><code>connectivity_plus</code></td>
+          <td><code>^6.0.5</code></td>
+          <td>Network availability check before attempting remote API calls.</td>
+        </tr>
+        <tr>
+          <td><code>intl</code> &amp; <code>uuid</code></td>
+          <td><code>^0.19.0</code> / <code>^4.4.2</code></td>
+          <td>TRY (<code>&#8378;</code>) currency formatting and offline-safe UUID keys.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>5. Build Pipeline, Testing &amp; Conclusion</h2>
+    <p>
+      The project includes a reproducible Android release build workflow via <code>flutter build apk --release</code> as well as an automated GitHub Actions pipeline (<code>.github/workflows/build_apk.yml</code>) that runs <code>flutter analyze</code> and compiles <code>app-release.apk</code> on every push to <code>main</code>.
+    </p>
+    <ul>
+      <li><strong>Verification Covered:</strong> Offline first-launch seeding, form validation on empty or negative inputs, automatic area (<code>W &times; H / 10,000</code>) and 20% KDV quote calculations, one-tap Quote-to-Project conversion, and graceful offline fallback when cloud credentials are omitted.</li>
+      <li><strong>Future Roadmap:</strong> Role-based Supabase Auth login for workshop staff, PDF quote sharing via WhatsApp, and barcode-linked inventory tracking for aluminum profiles.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
