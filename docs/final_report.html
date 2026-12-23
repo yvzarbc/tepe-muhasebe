@@ -206,7 +206,7 @@
         </tr>
         <tr>
           <td class="label">Demo Video (5 Min)</td>
-          <td><a href="https://drive.google.com/file/d/1Pm9Qo9NxrUc1BCn4xFNapkSENosqKekF/view?usp=sharing">https://drive.google.com/file/d/1Pm9Qo9NxrUc1BCn4xFNapkSENosqKekF/view?usp=sharing</a> (offline copy: <code>demo/Team28_TepeMuhasebe_Demo.mp4</code>)</td>
+          <td><a href="https://drive.google.com/file/d/1Pm9Qo9NxrUc1BCn4xFNapkSENosqKekF/view?usp=sharing">https://drive.google.com/file/d/1Pm9Qo9NxrUc1BCn4xFNapkSENosqKekF/view?usp=sharing</a> (also included in <code>demo/Team28_TepeMuhasebe_Demo.mp4</code>, 1.6 MB)</td>
         </tr>
         <tr>
           <td class="label">Submission Archive</td>
@@ -293,7 +293,7 @@
         <text x="82" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">HomeShell</text>
         <text x="82" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">5 Feature Tabs</text>
         <text x="82" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">Bottom Sheets</text>
-        <text x="82" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">ErrorRetryView</text>
+        <text x="82" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#374151">SnackBar Feedback</text>
 
         <!-- Layer 2: ViewModel -->
         <rect x="192" y="45" width="150" height="120" rx="8" fill="#EEF2FF" stroke="#1B365D" stroke-width="2"/>
@@ -334,7 +334,7 @@
 
     <ul>
       <li><strong>State Management &amp; Async Flow:</strong> <code>AccountingViewModel</code> extends <code>ChangeNotifier</code> and is injected at the root via <code>MultiProvider</code>. Startup data loads concurrently via <code>Future.wait</code> across all four tables while exposing reactive <code>isLoading</code>, <code>isSyncing</code>, and <code>errorMessage</code> states.</li>
-      <li><strong>Typed Error Handling:</strong> Domain failures raise typed exceptions (<code>LocalDatabaseException</code>, <code>CloudSyncException</code>, <code>ValidationException</code>) surfaced gracefully via <code>ErrorRetryView</code> or non-blocking <code>SnackBar</code> feedback.</li>
+      <li><strong>Typed Error Handling:</strong> Domain failures raise typed exceptions (<code>LocalDatabaseException</code>, <code>CloudSyncException</code>, <code>ValidationException</code>) surfaced gracefully via non-blocking <code>SnackBar</code> feedback and reactive error state.</li>
     </ul>
   </section>
 
@@ -344,7 +344,7 @@
       Field technicians frequently measure windows and shutters in basements or active construction sites with weak cellular coverage. Therefore, <code>AccountingRepository</code> implements an <strong>offline-first write strategy</strong>:
     </p>
     <ol>
-      <li><strong>Local Commit First:</strong> Every create, update, or status toggle writes immediately to local SQLite (<code>tepe_muhasebe_v1.db</code>) with a client-generated UUID and <code>is_synced = 0</code>.</li>
+      <li><strong>Local Commit First:</strong> Every create, update, or status toggle writes immediately to local SQLite (<code>tepe_pancur_v2.db</code>) with a client-generated UUID and <code>is_synced = 0</code>.</li>
       <li><strong>Opportunistic Cloud Upsert:</strong> If <code>connectivity_plus</code> reports an active network connection and Supabase credentials are supplied via <code>--dart-define</code>, the record is upserted to PostgreSQL (<code>supabase/schema.sql</code>) with an 8-second timeout and marked <code>is_synced = 1</code>.</li>
       <li><strong>Two-Way Manual Sync:</strong> Pulling to refresh on the Overview screen or tapping the AppBar sync button pushes all queued local records and pulls remote updates from Supabase.</li>
     </ol>
