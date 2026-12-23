@@ -2,7 +2,7 @@
 
 **Course:** MTM4681 — Mobile Programming (Yildiz Technical University)  
 **Team:** Team 28 — Ebubekir Yavuz Arabacı (21051061)  
-**Repository:** https://github.com/yvzarbc/Window-Measurement-Tracker  
+**Repository:** https://github.com/yvzarbc/tepe-muhasebe  
 **Production Web/PWA Counterpart:** https://tepe-pancur.vercel.app  
 **Demo Video (~4 min):** `demo/Team28_TepeMuhasebe_Demo.mp4` (6.5 MB, included directly in `Team28_MTM4681_final.zip` as it is under the 20 MB limit)
 
@@ -38,8 +38,8 @@ In **Milestone 1**, Team 28 proposed **PanePlan — Glass Measure**, a field mea
 ## Setup & Run
 
 ```bash
-git clone https://github.com/yvzarbc/Window-Measurement-Tracker.git
-cd Window-Measurement-Tracker
+git clone https://github.com/yvzarbc/tepe-muhasebe.git
+cd tepe-muhasebe
 flutter create . --platforms=android --org com.tepepancur --project-name tepe_muhasebe
 flutter pub get
 flutter test
